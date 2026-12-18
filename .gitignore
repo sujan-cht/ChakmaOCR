@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/pdfs/*.pdf
+training/work/
+training/langdata/eng_best.traineddata
+*.keystore
+android/build-manual/
+android/*.apk
+android/*.idsig
+

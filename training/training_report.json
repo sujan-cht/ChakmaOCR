@@ -1,0 +1,53 @@
+{
+  "pdf_extraction": [
+    {
+      "file": "chakma_banan_riti1.pdf",
+      "pages": 6,
+      "chakma_ascii_fonts": [
+        "Arjyban"
+      ],
+      "chakma_unicode_chars": 882
+    },
+    {
+      "file": "Changma_Vach_Lobiyot.pdf",
+      "pages": 35,
+      "chakma_ascii_fonts": [
+        "Arjyban",
+        "RajgirCN"
+      ],
+      "chakma_unicode_chars": 14720
+    },
+    {
+      "file": "Mini_Chakma_Grammar.pdf",
+      "pages": 18,
+      "chakma_ascii_fonts": [
+        "Alaam"
+      ],
+      "chakma_unicode_chars": 36
+    },
+    {
+      "file": "Chakma_Grammar_KamalanagarFinal_Bangla.pdf",
+      "pages": 108,
+      "chakma_ascii_fonts": [],
+      "chakma_unicode_chars": 111454
+    }
+  ],
+  "tesseract_ocr": [
+    {
+      "font": "RibengUni",
+      "expected": "𑄌𑄋𑄴𑄟𑄳𑄦 𑄝𑄧𑄢𑄴𑄚𑄧𑄟𑄣",
+      "predicted": "𑄌𑄋𑄴𑄟𑄳𑄦 𑄝𑄧𑄚𑄴𑄚𑄧𑄟𑄳𑄦𑄣"
+    },
+    {
+      "font": "NotoSansChakma",
+      "expected": "𑄌𑄋𑄴𑄟𑄳𑄦 𑄝𑄧𑄢𑄴𑄚𑄧𑄟𑄣",
+      "predicted": "𑄌𑄋𑄴𑄟 𑄝𑄖𑄴𑄧 𑄟𑄣"
+    },
+    {
+      "pdf": "Chakma_Grammar_KamalanagarFinal_Bangla.pdf",
+      "page": 5,
+      "chakma_chars": 727,
+      "sample": "𑄼. 𑄦𑄜𑄨𑄖𑄴𑄨𑄃𑄬𑄧 𑄢𑄧 𑄇𑄧𑄢𑄳 𑄇𑄧 𑄟𑄪 𑄃𑅅 𑄇𑄧𑄞𑄬 𑄃𑄊𑄧𑄚𑄴 ? 𑄚𑄴  𑄞𑄢 𑄚𑄴 𑅁 𑄞 𑄞𑄃𑄬\n. 𑄦𑄧𑄢𑄧𑄇𑄴 𑄇𑄧 𑄝𑄢𑄮𑄢𑄬𑅁 ? 𑄇𑄴 𑄞𑄘 𑄃𑄎𑄪\n𑄌𑄋𑄴𑄟𑄳𑄦 𑄇𑄧𑄙𑄢𑄇𑄬𑄧𑄖𑄴 𑄟𑄳𑄞𑄬 𑄦𑄧𑄢𑄧𑄇𑄴 𑄝𑄢𑄮𑄢𑄧 𑄃𑄃𑄧𑄚𑄴 𑅁 𑄞𑄬 𑄝𑄢𑄮𑄢𑄮 𑄘𑄬 𑄦𑄧𑄢𑄧𑄢𑄧 𑄝𑄝𑄬 𑄇𑄧𑄟𑄳𑄮 𑄦𑄧𑄢𑄧𑄇𑄴 𑄟𑄢 𑄚𑄧 𑄞𑄝𑄇"
+    }
+  ]
+}

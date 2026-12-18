@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_page">#F6F8FC</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="primary_blue">#2563EB</color>
+    <color name="primary_dark">#1E3A8A</color>
+    <color name="nav_pill">#E0E7FF</color>
+</resources>
