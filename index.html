@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ChakmaOCR — Chakma Document Scanner & Unicode Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* 19 ASCII Chakma Fonts + 5 Unicode Chakma Fonts */
+    @font-face { font-family: 'Arjyban'; src: url('fonts/ArjyabanCN.TTF') format('truetype'); }
+    @font-face { font-family: 'Sujoyan'; src: url('fonts/Chakma(SuJoyan).ttf') format('truetype'); }
+    @font-face { font-family: 'Alaam'; src: url('fonts/Alaam.ttf') format('truetype'); }
+    @font-face { font-family: 'Bargee'; src: url('fonts/Bargee.ttf') format('truetype'); }
+    @font-face { font-family: 'BijoyChangmaMJ'; src: url('fonts/BijoyChangmaMJ.TTF') format('truetype'); }
+    @font-face { font-family: 'BijoygiriDPC_0'; src: url('fonts/BijoygiriDPC_0.ttf') format('truetype'); }
+    @font-face { font-family: 'BivuNabaKhamaC'; src: url('fonts/BivuNabaKhamaC.ttf') format('truetype'); }
+    @font-face { font-family: 'Boishali'; src: url('fonts/Boishali.TTF') format('truetype'); }
+    @font-face { font-family: 'ChadiCom'; src: url('fonts/ChadiCom.ttf') format('truetype'); }
+    @font-face { font-family: 'Chadigang'; src: url('fonts/Chadigang.TTF') format('truetype'); }
+    @font-face { font-family: 'ChangmaPali_CN'; src: url('fonts/ChangmaPali_CN.ttf') format('truetype'); }
+    @font-face { font-family: 'CultureF'; src: url('fonts/CultureF.ttf') format('truetype'); }
+    @font-face { font-family: 'DPCCom'; src: url('fonts/DPCCom.ttf') format('truetype'); }
+    @font-face { font-family: 'JhawroFudo'; src: url('fonts/JhawroFudo.ttf') format('truetype'); }
+    @font-face { font-family: 'KalpaTaru_CNF'; src: url('fonts/KalpaTaru_CNF.ttf') format('truetype'); }
+    @font-face { font-family: 'Maadi'; src: url('fonts/Maadi.ttf') format('truetype'); }
+    @font-face { font-family: 'Punong Jun'; src: url('fonts/Punong%20Jun.ttf') format('truetype'); }
+    @font-face { font-family: 'RajgirCN'; src: url('fonts/RajgirCN.TTF') format('truetype'); }
+    @font-face { font-family: 'UdoyGir_'; src: url('fonts/UdoyGir_.ttf') format('truetype'); }
+
+    @font-face { font-family: 'RibengUni'; src: url('fonts/RibengUni.ttf') format('truetype'); }
+    @font-face { font-family: 'NotoSansChakma'; src: url('fonts/NotoSansChakma-Regular.ttf') format('truetype'); }
+    @font-face { font-family: 'Nuoram'; src: url('fonts/Nuoram2019-11-17.ttf') format('truetype'); }
+    @font-face { font-family: 'ChakmaUnicode'; src: url('fonts/Chakma%20Unicode.ttf') format('truetype'); }
+    @font-face { font-family: 'RiKal'; src: url('fonts/RiKal.ttf') format('truetype'); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M4 11V6.5C4 5.12 5.12 4 6.5 4H11" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M25 4H29.5C30.88 4 32 5.12 32 6.5V11" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M4 25V29.5C4 30.88 5.12 32 6.5 32H11" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M25 32H29.5C30.88 32 32 30.88 32 29.5V25" stroke="#1E3A8A" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="9" y="9" width="18" height="18" rx="3" stroke="#1E3A8A" stroke-width="2.2"/>
+          <path d="M13 14.5L17.5 22L23 13" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 5L30.2 7.8L33 9L30.2 10.2L29 13L27.8 10.2L25 9L27.8 7.8L29 5Z" fill="#3B82F6"/>
+        </svg>
+        <div class="brand-title">Chakma<span>OCR</span></div>
+      </div>
+      <button id="serverStatusChip" class="status-chip" title="OCR Server Status" onclick="switchTab('menu')">
+        <span class="status-dot"></span>
+        <span id="serverStatusText">Checking...</span>
+      </button>
+    </header>
+
+    <main class="main-scroll">
+      <!-- HOME VIEW (Exact VScanner AI Design) -->
+      <section id="view-home" class="view-pane active">
+        <button class="hero-scan" onclick="openQuickScan()">
+          <div class="hero-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7C4 5.9 4.9 5 6 5H8.5L10 3H14L15.5 5H18C19.1 5 20 5.9 20 7V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V7Z" fill="#ffffff"/>
+              <circle cx="12" cy="12.5" r="3.2" fill="#2563EB"/>
+            </svg>
+          </div>
+          <div class="hero-text">
+            <h2>Scan Document</h2>
+            <p>Capture Chakma scripts, books, and PDFs</p>
+          </div>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6L15 12L9 18" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="section-head">
+          <h3>Quick Actions</h3>
+        </div>
+
+        <div class="quick-grid">
+          <button class="action-card peach" onclick="openActionModal('img2pdf')">
+            <div class="action-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#D97706" stroke-width="2"/>
+                <circle cx="8.5" cy="9.5" r="1.5" fill="#D97706"/>
+                <path d="M5 17L10 12L14 15.5L17 13L20 17" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <p class="action-title">Image to PDF</p>
+              <p class="action-sub">Convert photos</p>
+            </div>
+          </button>
+
+          <button class="action-card blue" onclick="switchTab('ocr')">
+            <div class="action-badge">
+              <span style="font-weight:800;font-size:17px;color:#2563EB;letter-spacing:-1px;">T<span style="font-size:13px;">T</span></span>
+            </div>
+            <div>
+              <p class="action-title">Image to Text</p>
+              <p class="action-sub">Extract (OCR)</p>
+            </div>
+          </button>
+
+          <button class="action-card pink" onclick="openActionModal('pdf2text')">
+            <div class="action-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect x="6" y="3" width="13" height="15" rx="2" fill="#DC2626"/>
+                <rect x="4" y="6" width="13" height="15" rx="2" stroke="#DC2626" stroke-width="1.6" fill="#fff"/>
+                <text x="5.8" y="15.5" font-size="5.5" font-weight="800" fill="#DC2626" font-family="sans-serif">PDF</text>
+              </svg>
+            </div>
+            <div>
+              <p class="action-title">PDF to Text</p>
+              <p class="action-sub">Convert PDF</p>
+            </div>
+          </button>
+
+          <button class="action-card mint" onclick="openActionModal('text2pdf')">
+            <div class="action-badge">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M6 3H14L19 8V20C19 20.6 18.6 21 18 21H6C5.4 21 5 20.6 5 20V4C5 3.4 5.4 3 6 3Z" fill="#059669"/>
+                <path d="M12.5 14.5L17.5 9.5L19 11L14 16H12.5V14.5Z" fill="#ffffff"/>
+              </svg>
+            </div>
+            <div>
+              <p class="action-title">Text to PDF</p>
+              <p class="action-sub">Create Doc</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="section-head">
+          <h3>Recent Files</h3>
+          <button class="link-btn" onclick="switchTab('files')">See All</button>
+        </div>
+
+        <div id="recentFilesList" class="file-list"></div>
+      </section>
+
+      <!-- FILES VIEW -->
+      <section id="view-files" class="view-pane">
+        <div class="section-head" style="margin-top:6px;">
+          <h3>Saved Documents &amp; Exports</h3>
+          <button class="btn btn-sm btn-soft" onclick="clearAllFiles()">Clear</button>
+        </div>
+        <div id="allFilesList" class="file-list"></div>
+      </section>
+
+      <!-- TOOLS VIEW (ASCII-to-Unicode Converter + Reordering Keyboard + Encoding Rules) -->
+      <section id="view-tools" class="view-pane">
+        <div class="pill-tabs">
+          <button class="pill-tab active" onclick="switchToolSub('converter', this)">ASCII → Unicode</button>
+          <button class="pill-tab" onclick="switchToolSub('keyboard', this)">Reordering Keyboard</button>
+          <button class="pill-tab" onclick="switchToolSub('allfonts', this)">24 Fonts Preview</button>
+          <button class="pill-tab" onclick="switchToolSub('rules', this)">Encoding Rules</button>
+        </div>
+
+        <!-- Sub: Converter -->
+        <div id="tool-converter">
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+              <h4 style="margin:0;">Encoded Chakma Font Data</h4>
+              <button class="btn btn-sm btn-ghost" onclick="fillConverterSample()">Sample</button>
+            </div>
+            <div class="row" style="margin-bottom:10px;">
+              <div class="col">
+                <label class="field-label">Source ASCII Font</label>
+                <select id="convSourceFont" onchange="onConverterSourceChange()"></select>
+              </div>
+              <div class="col" style="display:flex;align-items:flex-end;gap:6px;">
+                <button class="btn btn-primary" style="flex:1;" onclick="runConverter()">Convert →</button>
+                <button class="btn btn-ghost" onclick="clearConverter()">Clear</button>
+              </div>
+            </div>
+            <textarea id="convInput" class="chakma-box" style="font-family:'Arjyban', sans-serif;" spellcheck="false" oninput="runConverter()">CVMmH picMCinM' blobo vlikM velonM Fag 1409 b`l slitM</textarea>
+            <div class="row" style="margin-top:8px;">
+              <label style="font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="convReorderToggle" checked onchange="runConverter()" />
+                Apply <b>Chakma Unicode with reordering Unicode</b> formula
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+              <h4 style="margin:0;">Unicode Chakma Text</h4>
+              <div class="row">
+                <button class="btn btn-sm btn-soft" onclick="copyText('convOutput')">Copy</button>
+                <button class="btn btn-sm btn-success" onclick="saveTextAsDoc('convOutput', 'Converted_Chakma.txt')">Save</button>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label">Unicode Display Font</label>
+              <select id="convTargetFont" onchange="onUnicodeFontChange('convOutput', this.value)">
+                <option value="RibengUni">RibengUni (Default)</option>
+                <option value="NotoSansChakma">Noto Sans Chakma</option>
+                <option value="Nuoram">Nuoram (2019-11-17)</option>
+                <option value="ChakmaUnicode">Chakma Unicode</option>
+                <option value="RiKal">RiKal</option>
+              </select>
+            </div>
+            <textarea id="convOutput" class="chakma-box" style="font-family:'RibengUni', sans-serif;" lang="ccp" spellcheck="false" oninput="updateConvHex()"></textarea>
+            <label class="field-label" style="margin-top:8px;">Unicode Codepoints (Hex)</label>
+            <textarea id="convHex" class="mono-box" readonly></textarea>
+          </div>
+        </div>
+
+        <!-- Sub: Reordering Keyboard -->
+        <div id="tool-keyboard" style="display:none;">
+          <div class="card">
+            <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+              <h4 style="margin:0;">Chakma Reordering Keyboard</h4>
+              <button class="btn btn-sm btn-soft" onclick="copyText('kbOutput')">Copy</button>
+            </div>
+            <textarea id="kbOutput" class="chakma-box" style="font-family:'RibengUni', sans-serif;" placeholder="Tap Chakma keys below (auto-reordering enabled)..."></textarea>
+            <div class="kb-wrap" id="virtualKeyboard"></div>
+          </div>
+        </div>
+
+        <!-- Sub: All 24 Fonts Preview -->
+        <div id="tool-allfonts" style="display:none;">
+          <div class="card">
+            <h4>Compare Converted Output Across Fonts</h4>
+            <input type="text" id="fontPreviewSample" value="𑄌𑄋𑄴𑄟𑄳𑄦 𑄝𑄧𑄢𑄴𑄚𑄧𑄟𑄣" oninput="renderAllFontsPreview()" />
+          </div>
+          <div id="allFontsGrid" class="font-preview-grid"></div>
+        </div>
+
+        <!-- Sub: Encoding Rules -->
+        <div id="tool-rules" style="display:none;">
+          <div class="card">
+            <h4>Chakma Encoding Rules Table (Arjyban / Sujoyan / Alaam → Unicode)</h4>
+            <div class="rules-table-wrap">
+              <table class="rules-table">
+                <thead>
+                  <tr><th>ASCII</th><th>Hex</th><th>Arjyban</th><th>Sujoyan</th><th>Alaam</th></tr>
+                </thead>
+                <tbody id="rulesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OCR VIEW -->
+      <section id="view-ocr" class="view-pane">
+        <div class="card">
+          <h4>Image / Camera OCR (Chakma + Bangla + English)</h4>
+          <input type="file" id="ocrImageInput" accept="image/*" capture="environment" style="display:none;" onchange="handleOcrImageSelected(this.files[0])" />
+          <input type="file" id="ocrGalleryInput" accept="image/*" style="display:none;" onchange="handleOcrImageSelected(this.files[0])" />
+          <div class="dropzone" onclick="document.getElementById('ocrGalleryInput').click()">
+            <div style="font-weight:700;color:#1e3a8a;margin-bottom:4px;">Tap to Upload Image or Scan Page</div>
+            <div style="font-size:12px;color:#64748b;">Supports Chakma Unicode &amp; ASCII-font printed books</div>
+            <img id="ocrPreviewImg" class="preview-img" style="display:none;" alt="OCR Preview" />
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-soft" style="flex:1;" onclick="document.getElementById('ocrImageInput').click()">📷 Camera</button>
+            <button class="btn btn-primary" style="flex:1;" id="runOcrBtn" onclick="runImageOcr()">✨ Extract Text (OCR)</button>
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <div class="col">
+              <label class="field-label">OCR Engine / Language</label>
+              <select id="ocrEngineMode">
+                <option value="auto">Auto (Tesseract Chakma + ASCII Converter)</option>
+                <option value="cak_uni">Tesseract Chakma Unicode (cak)</option>
+                <option value="cak_ascii">Tesseract ASCII + Font Reorder</option>
+                <option value="eng">English/ASCII + Arjyban/Alaam Decode</option>
+              </select>
+            </div>
+            <div class="col">
+              <label class="field-label">ASCII Font Hint</label>
+              <select id="ocrAsciiHint">
+                <option value="auto">Auto-Detect Font</option>
+                <option value="Arjyban">ArjybanCN</option>
+                <option value="Alaam">Alaam</option>
+                <option value="Sujoyan">Chakma Sujoyan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <h4 style="margin:0;">OCR Result (Chakma Unicode)</h4>
+            <div class="row">
+              <button class="btn btn-sm btn-soft" onclick="copyText('ocrUnicodeOut')">Copy</button>
+              <button class="btn btn-sm btn-success" onclick="exportOcrToPdf()">Export PDF</button>
+            </div>
+          </div>
+          <textarea id="ocrUnicodeOut" class="chakma-box" style="font-family:'RibengUni', sans-serif;" placeholder="Extracted Chakma Unicode text appears here..."></textarea>
+          <label class="field-label" style="margin-top:8px;">Raw OCR / ASCII Layer</label>
+          <textarea id="ocrRawOut" class="mono-box" placeholder="Raw recognized text before reordering/conversion..."></textarea>
+        </div>
+      </section>
+
+      <!-- MENU VIEW -->
+      <section id="view-menu" class="view-pane">
+        <div class="card">
+          <h4>Tesseract &amp; Python Backend Connection</h4>
+          <label class="field-label">Backend Server URL</label>
+          <input type="url" id="backendUrlInput" placeholder="http://127.0.0.1:8000" />
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-primary" onclick="saveBackendUrl()">Save &amp; Test</button>
+            <button class="btn btn-soft" onclick="fetchBenchmarkReport()">Training &amp; PDF Report</button>
+          </div>
+          <div id="backendInfoBox" style="margin-top:10px;font-size:12px;color:#475569;"></div>
+        </div>
+
+        <div class="card">
+          <h4>ChakmaOCR Capabilities</h4>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:#334155;line-height:1.7;">
+            <li><b>24 Embedded Chakma Fonts:</b> 19 ASCII legacy fonts + 5 Unicode fonts (`RibengUni`, `NotoSansChakma`, `Nuoram`, `Chakma Unicode`, `RiKal`).</li>
+            <li><b>Reordering Unicode Formula:</b> Full <code>ccpConverter</code> + <code>ccp_reorder</code> engine for pre-base vowels, virama conjuncts, and diacritics.</li>
+            <li><b>PDF ASCII-Font Extraction:</b> Automatically detects embedded Chakma ASCII fonts in PDFs (e.g. ArjyabanCN, Alaam, PunongJun) and converts to Unicode.</li>
+            <li><b>Tesseract 5 LSTM:</b> Custom trained Chakma model (`cak.traineddata`) from Drive books &amp; fonts.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (5 Tabs matching VScanner AI) -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </span>
+        Home
+      </button>
+      <button class="nav-item" data-tab="files" onclick="switchTab('files')">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+        </span>
+        Files
+      </button>
+      <button class="nav-item" data-tab="tools" onclick="switchTab('tools')">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </span>
+        Tools
+      </button>
+      <button class="nav-item" data-tab="ocr" onclick="switchTab('ocr')">
+        <span class="nav-icon-pill">
+          <span style="font-weight:800;font-size:15px;">T<span style="font-size:11px;">T</span></span>
+        </span>
+        OCR
+      </button>
+      <button class="nav-item" data-tab="menu" onclick="switchTab('menu')">
+        <span class="nav-icon-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+        </span>
+        Menu
+      </button>
+    </nav>
+  </div>
+
+  <!-- Action Sheet Modal (Image to PDF / PDF to Text / Text to PDF) -->
+  <div id="actionModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-sheet">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 id="modalTitle" style="margin:0;font-size:17px;">Action</h3>
+        <button class="btn btn-sm btn-ghost" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
